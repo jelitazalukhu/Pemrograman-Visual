@@ -1,6 +1,4 @@
-# Pemrograman Visual: Windows API pada Visual Basic 6.0
-
-Materi ini membahas cara memanfaatkan Windows API (Application Programming Interface) dari Visual Basic 6.0. Pembahasan mencakup konsep dasar, cara mendeklarasikan fungsi, pemetaan tipe data, penanganan string dan struktur, pemakaian handle, callback, hingga contoh penerapan dan penanganan kesalahan.
+# Pemrograman Visual: Windows API pada Visual Basic
 
 ---
 
@@ -717,38 +715,5 @@ Perlu dicatat bahwa `On Error` hanya menangkap galat Visual Basic. Kesalahan fat
 | Fungsi tidak berpengaruh | Handle bernilai 0 atau handle jendela salah | Periksa hasil `FindWindow` sebelum dipakai |
 | Teks tidak terkirim lewat SendMessage | `ByVal` terlupa pada parameter `As Any` | Tulis `ByVal` secara eksplisit |
 
-### 11.2 Praktik yang Dianjurkan
-
-1. **Simpan proyek sebelum menjalankan** kode yang memakai API, karena kesalahan dapat menutup IDE tanpa peringatan.
-2. Deklarasikan semua API di satu module agar mudah dikelola, dan tambahkan `Option Explicit`.
-3. Bungkus pemanggilan API dalam fungsi Visual Basic sendiri (*wrapper*) agar kode lebih bersih dan aman.
-4. Selalu siapkan buffer string dengan panjang yang memadai (umumnya 256 hingga 260 karakter).
-5. Bebaskan sumber daya yang dibuat API (handle, DC, perangkat MCI) setelah selesai dipakai.
-6. Uji pada sistem operasi yang akan dipakai, karena sebagian fungsi hanya tersedia pada versi Windows tertentu.
-7. Visual Basic 6.0 adalah aplikasi 32-bit. Pada sistem 64-bit program tetap berjalan melalui WOW64, tetapi hanya dapat memanggil DLL 32-bit. Kata kunci `PtrSafe` hanya berlaku pada VBA 7 ke atas (misalnya Office 2010 atau lebih baru) dan tidak dikenal di Visual Basic 6.0.
 
 ---
-
-## 12. Ringkasan
-
-- **Windows API** adalah kumpulan fungsi sistem operasi yang berada di DLL seperti `kernel32`, `user32`, `gdi32`, `shell32`, dan `winmm`.
-- Fungsi dipanggil setelah dideklarasikan dengan `Declare Function` atau `Declare Sub`; gunakan `Alias` bila nama berbeda dan pilih versi **A** untuk fungsi berstring.
-- Tipe data C dipetakan ke Visual Basic: sebagian besar menjadi `Long`, string menjadi `ByVal String`, pointer umum menjadi `Any`, dan struktur menjadi `Type`.
-- Parameter keluaran dan struktur dikirim **ByRef**, nilai dan handle dikirim **ByVal**, sedangkan string selalu **ByVal**.
-- **Handle** (`hWnd`, `hDC`) adalah pengenal objek Windows yang dapat diambil dari properti objek atau dicari dengan `FindWindow`.
-- `SendMessage` dipakai untuk mengendalikan jendela dan kontrol melalui pesan Windows.
-- **Callback** memakai `AddressOf` dan fungsinya harus berada di module standar.
-- Periksa kegagalan dengan nilai kembalian dan `Err.LastDLLError`, serta selalu simpan proyek sebelum menguji kode API.
-
----
-
-## 13. Latihan
-
-1. Buat program yang menampilkan nama komputer, nama pengguna, folder Windows, dan resolusi layar pada beberapa label.
-2. Buat CheckBox yang membuat form selalu berada di atas jendela lain menggunakan `SetWindowPos`.
-3. Buat form tanpa title bar yang dapat dipindahkan dengan cara menyeret mouse di mana saja, dengan `ReleaseCapture` dan `SendMessage`.
-4. Buat tombol yang mencari jendela Calculator dengan `FindWindow` dan mengubah judulnya, serta menampilkan pesan jika jendela tidak ditemukan.
-5. Buat program pencari cepat pada ListBox memakai `LB_FINDSTRING` yang bereaksi setiap pengguna mengetik di TextBox.
-6. Buat pemutar musik sederhana dengan `mciSendString` yang memiliki tombol Play, Pause, dan Stop.
-7. Gunakan `EnumWindows` untuk menampilkan seluruh jendela yang terlihat dalam ListBox, lalu tambahkan tombol untuk menutup jendela yang dipilih dengan `PostMessage` dan `WM_CLOSE`.
-8. Buat form semi-transparan dengan TrackBar (atau ScrollBar) yang mengatur tingkat transparansinya.
